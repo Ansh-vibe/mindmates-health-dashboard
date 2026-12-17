@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@theme inline{
+ --font-sans:var(--font-poppins),ui-sans-serif,system-ui,sans-serif;
+ --color-mint:#eefaf6; --color-mint-2:#dcf5ec; --color-teal:#0d9488; --color-teal-dark:#0f766e;
+ --color-ink:#12312c; --color-muted:#5f7a73; --color-line:#d7ece4;
+ --shadow-card:0 14px 36px rgb(13 148 136/.10);
+}
+body{background:linear-gradient(180deg,#f4fbf8,#eefaf6);color:var(--color-ink);font-family:var(--font-sans)}
+.card{background:#fff;border:1px solid var(--color-line);border-radius:1.25rem;box-shadow:var(--shadow-card)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;padding:.65rem 1.4rem;font-weight:600;background:linear-gradient(90deg,#14b8a6,#0d9488);color:#fff}
+.btn:hover{filter:brightness(1.06)} .btn-ghost{background:#fff;color:var(--color-teal-dark);border:1px solid var(--color-line)}
+.input{width:100%;border:1px solid var(--color-line);border-radius:.8rem;padding:.65rem .9rem;background:#fff}
+.input:focus{outline:2px solid #5eead4;border-color:#14b8a6}
+label{font-size:.85rem;font-weight:600;color:var(--color-muted)}
+:focus-visible{outline:2px solid #0d9488;outline-offset:2px}

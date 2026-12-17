@@ -1,0 +1,101 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  COUNSELLOR
+  ADMIN
+}
+
+enum QueryStatus {
+  PENDING
+  ONGOING
+  RESOLVED
+  CLOSED
+}
+
+enum QueryCategory {
+  STRESS
+  SLEEP
+  MOOD
+  ANXIETY
+  GENERAL
+  OTHER
+}
+
+model User {
+  id           String         @id @default(uuid()) @db.Uuid
+  name         String         @db.VarChar(120)
+  email        String         @unique @db.VarChar(254)
+  passwordHash String
+  role         Role           @default(USER)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  checkIns     CheckIn[]
+  queries      Query[]
+  replies      QueryReply[]
+  metrics      HealthMetric[]
+}
+
+model CheckIn {
+  id            String   @id @default(uuid()) @db.Uuid
+  userId        String   @db.Uuid
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mood          Int
+  sleepQuality  Int
+  stress        Int
+  energy        Int
+  notes         String?  @db.VarChar(1000)
+  wellnessScore Int
+  createdAt     DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model Query {
+  id        String        @id @default(uuid()) @db.Uuid
+  userId    String        @db.Uuid
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String        @db.VarChar(160)
+  category  QueryCategory
+  message   String        @db.VarChar(3000)
+  status    QueryStatus   @default(PENDING)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  replies   QueryReply[]
+
+  @@index([status, createdAt])
+  @@index([userId, createdAt])
+}
+
+model QueryReply {
+  id        String   @id @default(uuid()) @db.Uuid
+  queryId   String   @db.Uuid
+  query     Query    @relation(fields: [queryId], references: [id], onDelete: Cascade)
+  authorId  String   @db.Uuid
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  message   String   @db.VarChar(3000)
+  createdAt DateTime @default(now())
+
+  @@index([queryId, createdAt])
+}
+
+model HealthMetric {
+  id           String   @id @default(uuid()) @db.Uuid
+  userId       String   @db.Uuid
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  weightKg     Float?
+  sleepHours   Float?
+  steps        Int?
+  heartRateBpm Int?
+  recordedAt   DateTime @default(now())
+  createdAt    DateTime @default(now())
+
+  @@index([userId, recordedAt])
+}
