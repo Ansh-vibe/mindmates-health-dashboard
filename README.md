@@ -83,3 +83,8 @@ npm run lint && npm run typecheck && npm test && npm run build
 Backend unit tests cover wellness-score calculation, query status
 transitions, and validation (including role self-assign stripping).
 Frontend unit tests cover status labels and the trend chart.
+
+## Live deployment
+
+- Web: https://mindmates-web-three.vercel.app
+- API: https://mindmates-api.vercel.app/api/health
