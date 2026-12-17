@@ -4,7 +4,7 @@ const prisma=new PrismaClient();
 async function upsertUser(email:string|undefined,password:string|undefined,name:string,role:'ADMIN'|'COUNSELLOR'|'USER'){
  if(!email||!password){console.log(`[seed] ${role} env not set; skipped`);return null;}
  if(password.length<10) throw new Error(`${role} password must be at least 10 characters`);
- return prisma.user.upsert({where:{email:email.toLowerCase()},update:{role,name},create:{email:email.toLowerCase(),name,role,passwordHash:await bcrypt.hash(password,12)}});
+ return prisma.user.upsert({where:{email:email.toLowerCase()},update:{role,name,passwordHash:await bcrypt.hash(password,12)},create:{email:email.toLowerCase(),name,role,passwordHash:await bcrypt.hash(password,12)}});
 }
 async function main(){
  await upsertUser(process.env.ADMIN_EMAIL,process.env.ADMIN_PASSWORD,'MindMates Admin','ADMIN');
